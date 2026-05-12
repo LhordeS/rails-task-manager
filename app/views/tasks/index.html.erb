@@ -1,0 +1,14 @@
+<h1>Your Tasks</h1>
+
+
+
+<ul class="list-group">
+  <% @tasks.each do |task| %>
+  <li class="list-group-item" style="width: 400px;">
+    <input class="form-check-input me-1" type="checkbox" value="" id="firstCheckbox">
+    <label class="form-check-label" for="firstCheckbox"><%= link_to task.title, task_path(task) %></label>
+    <i class="fa-solid fa-trash-can"></i>
+  </li>
+  <% end %>
+  <%= link_to "Add a new task", new_task_path %>
+</ul>
